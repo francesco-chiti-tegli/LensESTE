@@ -2,7 +2,7 @@
 
 **An all-sky Gaia DR3 catalogue of close quasar pair candidates with imaging screening**
 
-This repository holds the catalogue of Chiti Tegli et al. (2026): 1222 fields of Gaia DR3 quasar candidates with a neighbouring quasar candidate within 5 arcsec, at Galactic latitude |b| > 25 deg, screened in Legacy Surveys DR10 and Pan-STARRS1 images where these exist and given a priority for spectroscopic follow-up.
+This repository holds the catalogue of Chiti Tegli et al. (2026): 1239 fields of Gaia DR3 quasar candidates with a neighbouring quasar candidate within 5 arcsec, at Galactic latitude |b| > 25 deg, screened in Legacy Surveys DR10 and Pan-STARRS1 images where these exist and given a priority for spectroscopic follow-up.
 
 ## Files
 
@@ -10,8 +10,8 @@ The folder `Final Products` contains two comma-separated tables:
 
 | File | Rows | Content |
 |---|---|---|
-| `qubrics_cqm_fields.csv` | 1222 | one row per field (pair or multiplet), with class, screening state, CNN scores, flags, cross-matches and spectroscopic outcomes |
-| `qubrics_cqm_members.csv` | 2474 | one row per Gaia DR3 member, linked to its field by `field_id`, with Gaia data, NED and SIMBAD classes and spectroscopic classes and redshifts |
+| `qubrics_cqm_fields.csv` | 1239 | one row per field (pair or multiplet), with class, screening state, CNN scores, flags, cross-matches and spectroscopic outcomes |
+| `qubrics_cqm_members.csv` | 2508 | one row per Gaia DR3 member, linked to its field by `field_id`, with Gaia data, NED and SIMBAD classes and spectroscopic classes and redshifts |
 
 Empty cells are missing values; Boolean columns are `True` or `False`.
 
@@ -21,14 +21,14 @@ Each field receives the first state of this list that applies:
 
 | State | Fields | Meaning |
 |---|---|---|
-| `unassessed` | 45 | no usable cutout in either survey |
+| `unassessed` | 46 | no usable cutout in either survey |
 | `unresolved` | 208 | the largest separation is below the resolution limit (`resolution_limit_arcsec`) |
-| `unpromising` | 48 | flagged as a likely contaminant at the strict cut in every survey that assesses the field |
-| `uncertain` | 69 | flagged in one of two surveys, only at the loose cut, or rejected only by the second PS1 classifier |
-| `caution` | 40 | not flagged, but a source more than ten times brighter than the central one lies in the cutout |
-| `promising` | 812 | all other fields |
+| `unpromising` | 49 | flagged as a likely contaminant at the strict cut in every survey that assesses the field |
+| `uncertain` | 60 | flagged in one of two surveys, or only at the loose cut |
+| `caution` | 41 | not flagged, but a source more than ten times brighter than the central one lies in the cutout |
+| `promising` | 835 | all other fields |
 
-The states are a priority order for follow-up, not a selection: the 812 `promising` fields are the best candidates, and all the scores are given so that other cuts can be applied. Note that a *flag* marks a likely contaminant (a star, a galaxy or an artefact), so the candidates are the fields that are **not** flagged. For example, in Python:
+The states are a priority order for follow-up, not a selection: the 835 `promising` fields are the best candidates, and all the scores are given so that other cuts can be applied. Note that a *flag* marks a likely contaminant (a star, a galaxy or an artefact), so the candidates are the fields that are **not** flagged. For example, in Python:
 
 ```python
 import pandas as pd
@@ -46,9 +46,9 @@ Fields are classified from the NED and SIMBAD classes of their members. A member
 
 | Class | Fields | Meaning |
 |---|---|---|
-| `2QP` | 511 | all members are quasars |
-| `2QI` | 47 | at least one member is a quasar and the others are unknown or uncertain; also fields without quasars that mix unknown and uncertain members, if at least one uncertain class comes from NED |
-| `2QU` | 664 | all members are unknown; also fields without quasars that mix unknown and uncertain members, if all uncertain classes come from SIMBAD |
+| `2QP` | 514 | all members are quasars |
+| `2QI` | 23 | at least one member is a quasar and the others are unknown or uncertain |
+| `2QU` | 702 | no member is a quasar; all members are unknown, or unknown and uncertain |
 
 ## Columns of `qubrics_cqm_fields.csv`
 
@@ -68,8 +68,7 @@ Fields are classified from the NED and SIMBAD classes of their members. A member
 | `flag_legacy`, `flag_ps1` | | flagged at the strict cut, which flags 5% of the images visually judged lens-like |
 | `flag_loose` | | flagged at the loose cut (10%) in a survey |
 | `bright_neighbour` | | a source more than ten times brighter than the central one is in the cutout |
-| `ps1_single_cnn` | | second PS1 classifier, a single CNN: 1 kept, 0 rejected, -1 no PS1 cutout |
-| `known_lens` | | name of the known lensed quasar in the field; several names are separated by `;` |
+| `known_lens` | | name of the known lensed quasar in the field, from the compilation of the paper updated with the Gaia GraL catalogue (Ducourant et al. 2026) and later confirmations (Sect. 3.1 of the paper); several names are separated by `;` |
 | `gaia_fpr_grade` | | grade in the lens candidates of the Gaia Focused Product Release (Gaia Collaboration, 2024) |
 | `other_catalogues` | | other catalogues listing the field, codes separated by `;` (below) |
 | `w1_minus_w2` | mag | CatWISE2020 W1-W2 colour of the nearest source within 6 arcsec, which usually blends both members |
@@ -78,7 +77,7 @@ Fields are classified from the NED and SIMBAD classes of their members. A member
 | `n_spec_members` | | members with a public spectroscopic class |
 | `followup_outcome` | | outcome of our own long-slit spectra (Appendix A of the paper), for the seven fields observed with LDSS-3 and IMACS at Las Campanas Observatory in 2023 and with DOLORES at the Telescopio Nazionale Galileo in 2026: `two quasars, same z`, `contains a star`, `one quasar, other not observed` (only one member on the slit), `blended spectrum of a star` (unresolved field, both members on the slit); empty if not observed |
 
-Codes in `other_catalogues`: L23 Lemon et al. (2023); H23 He et al. (2023); D23 Dawes et al. (2023); M23 Makarov et al. (2023); W24 Wu et al. (2024), DULAG; A23 Andika et al. (2023); C22 Chen et al. (2022), VODKA; H20 Hwang et al. (2020); D18 Ducourant et al. (2018); S21 Stern et al. (2021), GraL; H06 Hennawi et al. (2006); H10 Hennawi et al. (2010); M08 Myers et al. (2008); E17 Eftekharzadeh et al. (2017); G14 Gattano et al. (2014); C23 Chen et al. (2023); C26 Chen et al. (2026); Z26 Zhu et al. (2026); P24 Pfeifle et al. (2024), Big MAC.
+Codes in `other_catalogues`: L23 Lemon et al. (2023); H23 He et al. (2023); D23 Dawes et al. (2023); M23 Makarov et al. (2023); W24 Wu et al. (2024), DULAG; A23 Andika et al. (2023); C22 Chen et al. (2022), VODKA; H20 Hwang et al. (2020); D18 Ducourant et al. (2018); S21 Stern et al. (2021), GraL; H06 Hennawi et al. (2006); H10 Hennawi et al. (2010); M08 Myers et al. (2008); E17 Eftekharzadeh et al. (2017); G14 Gattano et al. (2014); C23 Chen et al. (2023); C26 Chen et al. (2026); Z26 Zhu et al. (2026); J26 Jing et al. (2026); P25 Pfeifle et al. (2025), Big MAC.
 
 ## Columns of `qubrics_cqm_members.csv`
 
