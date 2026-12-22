@@ -68,7 +68,7 @@ Fields are classified from the NED and SIMBAD classes of their members. A member
 | `flag_legacy`, `flag_ps1` | | flagged at the strict cut, which flags 5% of the images visually judged lens-like |
 | `flag_loose` | | flagged at the loose cut (10%) in a survey |
 | `bright_neighbour` | | a source more than ten times brighter than the central one is in the cutout |
-| `known_lens` | | name of the known lensed quasar in the field, from the compilation of the paper updated with the Gaia GraL catalogue (Ducourant et al. 2026) and later confirmations (Sect. 3.1 of the paper); several names are separated by `;` |
+| `known_lens` | | name of the known lensed quasar in the field, from the reference sample of the paper, updated with the Gaia GraL catalogue (Ducourant et al. 2026) and later confirmations (Sect. 3.1 of the paper); several names are separated by `;` |
 | `gaia_fpr_grade` | | grade in the lens candidates of the Gaia Focused Product Release (Gaia Collaboration, 2024) |
 | `other_catalogues` | | other catalogues listing the field, codes separated by `;` (below) |
 | `w1_minus_w2` | mag | CatWISE2020 W1-W2 colour of the nearest source within 6 arcsec, which usually blends both members |
