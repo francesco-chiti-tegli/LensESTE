@@ -1,6 +1,6 @@
 # QUBRICS: lensed and dual quasars
 
-**An all-sky Gaia DR3 catalogue of close quasar pair candidates with imaging screening**
+**An all-sky catalogue of candidate quasar multiplets from Gaia DR3**
 
 This repository holds the catalogue of Chiti Tegli et al. (2026): 1239 fields of Gaia DR3 quasar candidates with a neighbouring quasar candidate within 5 arcsec, at Galactic latitude |b| > 25 deg, screened in Legacy Surveys DR10 and Pan-STARRS1 images where these exist and given a priority for spectroscopic follow-up.
 
@@ -64,7 +64,7 @@ Fields are classified from the NED and SIMBAD classes of their members. A member
 | `resolution_limit_arcsec` | arcsec | 1.1625 for Legacy where a Legacy cutout exists, 1.2 for PS1 otherwise |
 | `has_legacy`, `has_ps1` | | usable Legacy Surveys DR10 or Pan-STARRS1 cutout |
 | `cnn_legacy`, `cnn_ps1` | | fine-tuned CNN score (1 = lens-like) |
-| `flag_score_legacy`, `flag_score_ps1` | | flag score (1 = contaminant): mean probability of a gradient-boosted tree classifier and of a logistic regression with two-Moffat fit quantities at the Gaia positions and the CNN score as inputs; resolved fields only |
+| `flag_score_legacy`, `flag_score_ps1` | | flag score (1 = image not consistent with point sources at the Gaia positions): mean probability of a gradient-boosted tree classifier and of a logistic regression with two-Moffat fit quantities at the Gaia positions and the CNN score as inputs; resolved fields only |
 | `flag_legacy`, `flag_ps1` | | flagged at the strict cut, which flags 5% of the images visually judged lens-like |
 | `flag_loose` | | flagged at the loose cut (10%) in a survey |
 | `bright_neighbour` | | a source more than ten times brighter than the central one is in the cutout |
